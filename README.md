@@ -1,75 +1,40 @@
-# React + TypeScript + Vite
+# Mexican Train
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A virtual, multiplayer version of the Mexican Train dominoes game. It's also my project for learning Go.
 
-Currently, two official plugins are available:
+**Status:** early setup. The frontend is still the Vite starter and the Go server has no code yet.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Ideas
 
-## React Compiler
+- Join a game with a setup code
+- Players stay in sync in real time
+- Trains rendered as generated SVGs
+- Support any number of players (open question: how many dominoes for each count?)
+- **Presenter mode:** a TV shows the board while each player holds their hand on their phone
+- **Remote mode** (name TBD): players aren't in the same room, so board and hand share one device
+- Layouts that work on both mobile and desktop
+- Game settings, such as a time limit per turn (possibly on by default in remote mode)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+**Frontend**
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React and TypeScript, built with Vite
+- Tailwind CSS for styling
+- TanStack Router for routing
+- Zustand for state
+- Zod for validation
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Backend**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Go
+- [coder/websocket](https://github.com/coder/websocket) for real-time sync
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting started
 
-```
+Requires Node.js and npm. The server will need Go 1.27.4 or later.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
+npm run dev
 ```
