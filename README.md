@@ -2,7 +2,7 @@
 
 A virtual, multiplayer version of the Mexican Train dominoes game. It's also my project for learning Go.
 
-**Status:** early setup. The frontend is still the Vite starter and the Go server has no code yet.
+**Status:** early setup. The frontend has a design system (see [DESIGN.md](DESIGN.md)) and the Go server has no code yet.
 
 ## Ideas
 
@@ -20,7 +20,7 @@ A virtual, multiplayer version of the Mexican Train dominoes game. It's also my 
 **Frontend**
 
 - React and TypeScript, built with Vite
-- Tailwind CSS for styling
+- Tailwind CSS and shadcn/ui (Base UI) for styling, Lucide for icons
 - TanStack Router for routing
 - Zustand for state
 - Zod for validation

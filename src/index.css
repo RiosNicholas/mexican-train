@@ -1,113 +1,278 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/bungee";
+@import "@fontsource/righteous";
+@import "@fontsource-variable/figtree";
 
+@custom-variant dark (&:is(.dark *));
+
+/* Free stand-ins for the poster's Moore (display), Herbus (heading) and Elza (body). */
+@theme inline {
+	--font-display: "Bungee", sans-serif;
+	--font-heading: "Righteous", sans-serif;
+	--font-sans: "Figtree Variable", sans-serif;
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--foreground);
+	--color-popover: var(--card);
+	--color-popover-foreground: var(--foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-destructive: var(--error);
+	--color-destructive-foreground: var(--error-foreground);
+
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary-ink: var(--primary-ink);
+	--color-primary-soft: var(--primary-soft);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary-ink: var(--secondary-ink);
+	--color-secondary-soft: var(--secondary-soft);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent-ink: var(--accent-ink);
+	--color-accent-soft: var(--accent-soft);
+	--color-neutral: var(--neutral);
+	--color-neutral-foreground: var(--neutral-foreground);
+	--color-neutral-ink: var(--neutral-ink);
+	--color-neutral-soft: var(--neutral-soft);
+	--color-positive: var(--positive);
+	--color-positive-foreground: var(--positive-foreground);
+	--color-positive-ink: var(--positive-ink);
+	--color-positive-soft: var(--positive-soft);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-warning-ink: var(--warning-ink);
+	--color-warning-soft: var(--warning-soft);
+	--color-error: var(--error);
+	--color-error-foreground: var(--error-foreground);
+	--color-error-ink: var(--error-ink);
+	--color-error-soft: var(--error-soft);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-info-ink: var(--info-ink);
+	--color-info-soft: var(--info-soft);
+
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Player identity colors, matched to riso ink shades; identical in both modes.
+ * `static` emits them even when no utility uses them, since trains read them through var(). */
+@theme static {
+	--color-tomato: #f5636f;
+	--color-tangerine: #f46a14;
+	--color-sunflower: #ffb511;
+	--color-lime: #9fd33f;
+	--color-jade: #18a455;
+	--color-lagoon: #00a3b2;
+	--color-cobalt: #3255a4;
+	--color-grape: #765ba7;
+	--color-flamingo: #ff48b0;
+	--color-bubblegum: #f3849f;
+	--color-on-tomato: #0a2e1b;
+	--color-on-tangerine: #0a2e1b;
+	--color-on-sunflower: #0a2e1b;
+	--color-on-lime: #0a2e1b;
+	--color-on-jade: #0a2e1b;
+	--color-on-lagoon: #0a2e1b;
+	--color-on-cobalt: #ffffff;
+	--color-on-grape: #ffffff;
+	--color-on-flamingo: #0a2e1b;
+	--color-on-bubblegum: #0a2e1b;
+}
+
+/*
+ * Three riso inks sampled from the poster (green, orange, pink) plus a red for errors.
+ * Status tones reuse the inks. Every text pairing is >= 4.5:1 (WCAG AA).
+ */
 :root {
-	--text: #6b6375;
-	--text-h: #08060d;
-	--bg: #fff;
-	--border: #e5e4e7;
-	--code-bg: #f4f3ec;
-	--accent: #aa3bff;
-	--accent-bg: rgba(170, 59, 255, 0.1);
-	--accent-border: rgba(170, 59, 255, 0.5);
-	--social-bg: rgba(244, 243, 236, 0.5);
-	--shadow:
-		rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+	--radius: 0.75rem;
+	--background: #fffdf7;
+	--foreground: #0d3b23;
+	--card: #ffffff;
+	--muted: #f1f2ea;
+	--muted-foreground: #4a6656;
+	--border: #dfe3d6;
+	--input: #4a6656;
+	--ring: #0f7a3d;
 
-	--sans: system-ui, "Segoe UI", Roboto, sans-serif;
-	--heading: system-ui, "Segoe UI", Roboto, sans-serif;
-	--mono: ui-monospace, Consolas, monospace;
+	--primary: #18a455;
+	--primary-foreground: #0a2e1b;
+	--primary-ink: #0f7a3d;
+	--primary-soft: #dcf3e4;
+	--secondary: #f46a14;
+	--secondary-foreground: #0a2e1b;
+	--secondary-ink: #b0450a;
+	--secondary-soft: #fde6d6;
+	--accent: #f3849f;
+	--accent-foreground: #0a2e1b;
+	--accent-ink: #b02a58;
+	--accent-soft: #fde4ea;
+	--neutral: #0d3b23;
+	--neutral-foreground: #fffdf7;
+	--neutral-ink: #0d3b23;
+	--neutral-soft: #ecefe8;
+	--error: #e0302a;
+	--error-foreground: #ffffff;
+	--error-ink: #c0221d;
+	--error-soft: #fde0dd;
+}
 
-	font: 18px / 145% var(--sans);
-	letter-spacing: 0.18px;
-	color-scheme: light dark;
-	color: var(--text);
-	background: var(--bg);
-	font-synthesis: none;
-	text-rendering: optimizeLegibility;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
+.dark {
+	--background: #0c1f15;
+	--foreground: #fffdf7;
+	--card: #112a1d;
+	--muted: #163323;
+	--muted-foreground: #9bb3a5;
+	--border: #234531;
+	--input: #9bb3a5;
+	--ring: #4fcf86;
 
-	@media (max-width: 1024px) {
-		font-size: 16px;
+	--primary-ink: #4fcf86;
+	--primary-soft: #123a26;
+	--secondary-ink: #ff9a5c;
+	--secondary-soft: #3a2314;
+	--accent-ink: #f7a3b8;
+	--accent-soft: #3a1d26;
+	--neutral: #fffdf7;
+	--neutral-foreground: #0d3b23;
+	--neutral-ink: #dfe9e2;
+	--neutral-soft: #1a3326;
+	--error: #ff6b61;
+	--error-foreground: #0a2e1b;
+	--error-ink: #ff7b72;
+	--error-soft: #3d1815;
+}
+
+:root,
+.dark {
+	--positive: var(--primary);
+	--positive-foreground: var(--primary-foreground);
+	--positive-ink: var(--primary-ink);
+	--positive-soft: var(--primary-soft);
+	--warning: var(--secondary);
+	--warning-foreground: var(--secondary-foreground);
+	--warning-ink: var(--secondary-ink);
+	--warning-soft: var(--secondary-soft);
+	--info: var(--neutral);
+	--info-foreground: var(--neutral-foreground);
+	--info-ink: var(--neutral-ink);
+	--info-soft: var(--neutral-soft);
+}
+
+/* The poster's pink-to-orange fade, as on "UNITED". */
+@utility text-riso {
+	background-image: linear-gradient(
+		to bottom,
+		var(--accent) 15%,
+		var(--secondary) 85%
+	);
+	background-clip: text;
+	color: transparent;
+}
+@utility bg-riso {
+	background-image: linear-gradient(to bottom, var(--accent), var(--secondary));
+}
+
+/* Overlapping inks darken where they cross, like overprinted riso layers. */
+@utility overprint {
+	mix-blend-mode: multiply;
+	&:where(.dark *) {
+		mix-blend-mode: screen;
 	}
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--text: #9ca3af;
-		--text-h: #f3f4f6;
-		--bg: #16171d;
-		--border: #2e303a;
-		--code-bg: #1f2028;
-		--accent: #c084fc;
-		--accent-bg: rgba(192, 132, 252, 0.15);
-		--accent-border: rgba(192, 132, 252, 0.5);
-		--social-bg: rgba(47, 48, 58, 0.5);
-		--shadow:
-			rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+/* `tone-*` sets --tone/--tone-foreground/--tone-ink/--tone-soft so one variant class set serves every tone. */
+@utility tone-primary {
+	--tone: var(--primary);
+	--tone-foreground: var(--primary-foreground);
+	--tone-ink: var(--primary-ink);
+	--tone-soft: var(--primary-soft);
+}
+@utility tone-secondary {
+	--tone: var(--secondary);
+	--tone-foreground: var(--secondary-foreground);
+	--tone-ink: var(--secondary-ink);
+	--tone-soft: var(--secondary-soft);
+}
+@utility tone-accent {
+	--tone: var(--accent);
+	--tone-foreground: var(--accent-foreground);
+	--tone-ink: var(--accent-ink);
+	--tone-soft: var(--accent-soft);
+}
+@utility tone-neutral {
+	--tone: var(--neutral);
+	--tone-foreground: var(--neutral-foreground);
+	--tone-ink: var(--neutral-ink);
+	--tone-soft: var(--neutral-soft);
+}
+@utility tone-positive {
+	--tone: var(--positive);
+	--tone-foreground: var(--positive-foreground);
+	--tone-ink: var(--positive-ink);
+	--tone-soft: var(--positive-soft);
+}
+@utility tone-warning {
+	--tone: var(--warning);
+	--tone-foreground: var(--warning-foreground);
+	--tone-ink: var(--warning-ink);
+	--tone-soft: var(--warning-soft);
+}
+@utility tone-error {
+	--tone: var(--error);
+	--tone-foreground: var(--error-foreground);
+	--tone-ink: var(--error-ink);
+	--tone-soft: var(--error-soft);
+}
+@utility tone-info {
+	--tone: var(--info);
+	--tone-foreground: var(--info-foreground);
+	--tone-ink: var(--info-ink);
+	--tone-soft: var(--info-soft);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
 	}
-
-	#social .button-icon {
-		filter: invert(1) brightness(2);
+	body {
+		@apply bg-background text-foreground font-sans antialiased;
 	}
-}
-
-#root {
-	width: 1126px;
-	max-width: 100%;
-	margin: 0 auto;
-	text-align: center;
-	border-inline: 1px solid var(--border);
-	min-height: 100svh;
-	display: flex;
-	flex-direction: column;
-	box-sizing: border-box;
-}
-
-body {
-	margin: 0;
-}
-
-h1,
-h2 {
-	font-family: var(--heading);
-	font-weight: 500;
-	color: var(--text-h);
-}
-
-h1 {
-	font-size: 56px;
-	letter-spacing: -1.68px;
-	margin: 32px 0;
-	@media (max-width: 1024px) {
-		font-size: 36px;
-		margin: 20px 0;
+	/* Chunkier strokes to match the heavy type. */
+	.lucide {
+		stroke-width: 2.5;
 	}
-}
-h2 {
-	font-size: 24px;
-	line-height: 118%;
-	letter-spacing: -0.24px;
-	margin: 0 0 8px;
-	@media (max-width: 1024px) {
-		font-size: 20px;
+	/* Riso grain over everything; purely decorative, so it ignores pointer events. */
+	body::after {
+		content: "";
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: 100;
+		opacity: 0.12;
+		mix-blend-mode: multiply;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 	}
-}
-p {
-	margin: 0;
-}
-
-code,
-.counter {
-	font-family: var(--mono);
-	display: inline-flex;
-	border-radius: 4px;
-	color: var(--text-h);
-}
-
-code {
-	font-size: 15px;
-	line-height: 135%;
-	padding: 4px 8px;
-	background: var(--code-bg);
+	.dark body::after {
+		opacity: 0.08;
+		mix-blend-mode: screen;
+	}
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
 }
