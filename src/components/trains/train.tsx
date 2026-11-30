@@ -1,5 +1,6 @@
+import { cn } from "cn";
 import type { ComponentProps } from "react";
-import type { Category } from "../../lib/categories";
+import type { Category } from "@/lib/categories";
 
 export function TrainShape({ body, detail }: { body: string; detail: string }) {
 	return (
@@ -42,14 +43,14 @@ export function TrainShape({ body, detail }: { body: string; detail: string }) {
 
 export function Train({
 	category,
-	className = "h-auto w-16",
+	className,
 	"aria-label": label,
 	...props
 }: { category: Category } & ComponentProps<"svg">) {
 	return (
 		<svg
 			viewBox="0 0 64 48"
-			className={className}
+			className={cn("h-auto w-16", className)}
 			role="img"
 			aria-label={label}
 			aria-hidden={label ? undefined : true}

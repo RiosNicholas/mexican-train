@@ -25,6 +25,7 @@ export function ThemeToggle() {
 			<TooltipTrigger
 				render={
 					<Button
+						tone="neutral"
 						variant="ghost"
 						size="icon"
 						aria-label={label}
