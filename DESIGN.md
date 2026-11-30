@@ -83,7 +83,7 @@ All three are free and self-hosted through Fontsource. The poster's own faces ar
 
 ## Icons
 
-- UI icons come from [Radix Icons](https://www.radix-ui.com/icons) (`@radix-ui/react-icons`, 15×15 grid). In buttons, mark them with `data-icon="inline-start"` or `"inline-end"`, not size classes.
+- UI icons come from [Lucide](https://lucide.dev) (`lucide-react`, shadcn's default), chosen for its rounded caps and joins. Strokes are bumped to 2.5 globally to match the heavy type. In buttons, mark them with `data-icon="inline-start"` or `"inline-end"`, not size classes.
 - Game illustrations such as trains are custom SVGs in `src/components/trains/`. Keep them simple and cute: rounded solid shapes in the category color, a thin darker border of the same hue, white window and hubs, no gradients. They take a `category` prop.
 
 ## Dark mode

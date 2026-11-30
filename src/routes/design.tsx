@@ -1,10 +1,10 @@
 import {
-	CheckCircledIcon,
-	CrossCircledIcon,
-	ExclamationTriangleIcon,
-	InfoCircledIcon,
+	CircleCheckIcon,
+	CircleXIcon,
+	InfoIcon,
 	PlusIcon,
-} from "@radix-ui/react-icons";
+	TriangleAlertIcon,
+} from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { MexicanTrain } from "@/components/trains/mexican-train";
 import { Train } from "@/components/trains/train";
@@ -36,25 +36,25 @@ const variants = Object.keys(variant) as Variant[];
 const statusAlerts = [
 	{
 		status: "positive",
-		icon: CheckCircledIcon,
+		icon: CircleCheckIcon,
 		title: "Move accepted",
 		body: "Your tile matches the open end of the train.",
 	},
 	{
 		status: "warning",
-		icon: ExclamationTriangleIcon,
+		icon: TriangleAlertIcon,
 		title: "Timer low",
 		body: "Ten seconds left to play.",
 	},
 	{
 		status: "error",
-		icon: CrossCircledIcon,
+		icon: CircleXIcon,
 		title: "Invalid move",
 		body: "That tile does not fit this train.",
 	},
 	{
 		status: "info",
-		icon: InfoCircledIcon,
+		icon: InfoIcon,
 		title: "Tip",
 		body: "Doubles can be played sideways.",
 	},
@@ -195,7 +195,7 @@ export function Design() {
 					</Alert>
 				))}
 				<Alert tone="primary" variant="solid">
-					<InfoCircledIcon />
+					<InfoIcon />
 					<AlertTitle>Game saved</AlertTitle>
 					<AlertDescription>
 						Solid alerts carry the strongest signal.

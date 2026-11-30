@@ -20,7 +20,7 @@ A virtual, multiplayer version of the Mexican Train dominoes game. It's also my 
 **Frontend**
 
 - React and TypeScript, built with Vite
-- Tailwind CSS and shadcn/ui (Base UI) for styling, Radix Icons for icons
+- Tailwind CSS and shadcn/ui (Base UI) for styling, Lucide for icons
 - TanStack Router for routing
 - Zustand for state
 - Zod for validation
