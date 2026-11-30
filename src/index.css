@@ -73,8 +73,9 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Category colors are fills for player trains and other identity marks; identical in both modes. */
-@theme {
+/* Category colors are fills for player trains and other identity marks; identical in both modes.
+ * `static` emits them even when no utility uses them, since trains read them through var(). */
+@theme static {
 	--color-tomato: #ff4d3d;
 	--color-on-tomato: #071f16;
 	--color-tangerine: #ff8a1f;
@@ -157,6 +158,7 @@
 	--border: #1f4a37;
 	--input: #9db5a8;
 	--ring: #5fdc97;
+	--outline: #fffaf0;
 	--pop: #fffaf0;
 
 	--primary: #2fc777;

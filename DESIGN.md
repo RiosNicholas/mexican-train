@@ -26,7 +26,7 @@ Principles:
 | `border`                     | `#e0d6c0`             | `#1f4a37`             | dividers (decorative only)                               |
 | `input`                      | `#3d5a4c`             | `#9db5a8`             | control borders (≥ 3:1, WCAG 1.4.11)                     |
 | `ring`                       | `#0b7a43`             | `#5fdc97`             | focus rings                                              |
-| `outline`                    | `#071f16`             | `#071f16`             | ink outlines on solids and illustrations                 |
+| `outline`                    | `#071f16`             | `#fffaf0`             | outlines on solids and illustrations                     |
 | `pop`                        | ink                   | paper                 | hard offset shadow color (`shadow-pop`, `shadow-pop-sm`) |
 
 ### Tones
@@ -59,11 +59,11 @@ Components that come in tones take two props: `tone` (above) and `variant`. `src
 
 ### Categories
 
-Identity colors for players, their trains and anything else that needs "whose is this". They are fixed across modes and always sit inside an ink outline, so the fill does not need to contrast with the page. Text placed on a category fill uses its `on-*` pair (≥ 4.5:1).
+Identity colors for players, their trains and anything else that needs "whose is this". They are fixed across modes and always sit inside an `outline` stroke (ink in light, paper in dark), so the fill does not need to contrast with the page. Text placed on a category fill uses its `on-*` pair (≥ 4.5:1).
 
 `tomato` · `tangerine` · `sunflower` · `lime` · `jade` · `lagoon` · `cobalt` · `grape` · `flamingo` · `bubblegum`
 
-Use `bg-tomato text-on-tomato`, `fill-tomato`, and so on. Order matters: assign players in list order so neighbors differ in hue.
+Use `bg-tomato text-on-tomato`, `fill-tomato`, and so on. They are declared with `@theme static`, so `var(--color-tomato)` also works in SVG attributes and inline styles. Order matters: assign players in list order so neighbors differ in hue.
 
 ## Typography
 
