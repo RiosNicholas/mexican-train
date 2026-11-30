@@ -7,11 +7,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Licensed faces (Moore, Herbus, Elza) lead each stack; free look-alikes render until their files are added. */
+/* Free stand-ins for the poster's Moore (display), Herbus (heading) and Elza (body). */
 @theme inline {
-	--font-display: "Moore", "Bungee", sans-serif;
-	--font-heading: "Herbus", "Righteous", sans-serif;
-	--font-sans: "Elza", "Figtree Variable", sans-serif;
+	--font-display: "Bungee", sans-serif;
+	--font-heading: "Righteous", sans-serif;
+	--font-sans: "Figtree Variable", sans-serif;
 
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -158,7 +158,6 @@
 	--border: #1f4a37;
 	--input: #9db5a8;
 	--ring: #5fdc97;
-	--outline: #fffaf0;
 	--pop: #fffaf0;
 
 	--primary: #2fc777;

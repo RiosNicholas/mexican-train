@@ -26,7 +26,7 @@ Principles:
 | `border`                     | `#e0d6c0`             | `#1f4a37`             | dividers (decorative only)                               |
 | `input`                      | `#3d5a4c`             | `#9db5a8`             | control borders (≥ 3:1, WCAG 1.4.11)                     |
 | `ring`                       | `#0b7a43`             | `#5fdc97`             | focus rings                                              |
-| `outline`                    | `#071f16`             | `#fffaf0`             | outlines on solids and illustrations                     |
+| `outline`                    | `#071f16`             | `#071f16`             | ink outlines on solid controls and surfaces              |
 | `pop`                        | ink                   | paper                 | hard offset shadow color (`shadow-pop`, `shadow-pop-sm`) |
 
 ### Tones
@@ -59,7 +59,7 @@ Components that come in tones take two props: `tone` (above) and `variant`. `src
 
 ### Categories
 
-Identity colors for players, their trains and anything else that needs "whose is this". They are fixed across modes and always sit inside an `outline` stroke (ink in light, paper in dark), so the fill does not need to contrast with the page. Text placed on a category fill uses its `on-*` pair (≥ 4.5:1).
+Identity colors for players, their trains and anything else that needs "whose is this". They are fixed across modes. Illustrations draw them solid with a thin border in a darker shade of the same color (`accentOf()` in `train.tsx`). Text placed on a category fill uses its `on-*` pair (≥ 4.5:1).
 
 `tomato` · `tangerine` · `sunflower` · `lime` · `jade` · `lagoon` · `cobalt` · `grape` · `flamingo` · `bubblegum`
 
@@ -67,13 +67,13 @@ Use `bg-tomato text-on-tomato`, `fill-tomato`, and so on. They are declared with
 
 ## Typography
 
-| Role                   | Face              | Fallback  | Use                                                                    |
-| ---------------------- | ----------------- | --------- | ---------------------------------------------------------------------- |
-| Display `font-display` | Moore (OTT)       | Bungee    | hero words, game codes, scores. All caps, tight leading.               |
-| Heading `font-heading` | Herbus (OTT)      | Righteous | headings, buttons, badges, labels. All caps (Herbus has no lowercase). |
-| Body `font-sans`       | Elza (Blackletra) | Figtree   | everything you read: paragraphs, inputs, help text.                    |
+| Role                   | Face      | Stands in for | Use                                                      |
+| ---------------------- | --------- | ------------- | -------------------------------------------------------- |
+| Display `font-display` | Bungee    | Moore         | hero words, game codes, scores. All caps, tight leading. |
+| Heading `font-heading` | Righteous | Herbus        | headings, buttons, badges, labels. All caps.             |
+| Body `font-sans`       | Figtree   | Elza          | everything you read: paragraphs, inputs, help text.      |
 
-Moore, Herbus and Elza are commercial. Each stack names them first, so they take over once licensed files are added with `@font-face` (for example under `public/fonts/`). Until then the free fallbacks from Fontsource render.
+All three are free and self-hosted through Fontsource. The poster's own faces are commercial; these are the closest free matches in spirit.
 
 ## Shape and depth
 
@@ -84,7 +84,7 @@ Moore, Herbus and Elza are commercial. Each stack names them first, so they take
 ## Icons
 
 - UI icons come from [Radix Icons](https://www.radix-ui.com/icons) (`@radix-ui/react-icons`, 15×15 grid). In buttons, mark them with `data-icon="inline-start"` or `"inline-end"`, not size classes.
-- Game illustrations such as trains are custom SVGs in `src/components/trains/`. They use a bold ink outline, flat category fill and no gradients, and they take a `category` prop.
+- Game illustrations such as trains are custom SVGs in `src/components/trains/`. Keep them simple and cute: rounded solid shapes in the category color, a thin darker border of the same hue, white window and hubs, no gradients. They take a `category` prop.
 
 ## Dark mode
 
@@ -95,4 +95,3 @@ The `.dark` class on `<html>` switches tokens. An inline script in `index.html` 
 - Presenter (TV) mode type scale: how big does display type get at 10 feet?
 - How many categories do we need? 10 covers a double-15 set with a spare. Does the Mexican train get its own striped treatment?
 - Motion language: how much bounce suits the poster style, and what does `prefers-reduced-motion` keep?
-- Licensed font files: which weights do we buy, and do we use Elza's variable axes?

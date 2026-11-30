@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { type ComponentProps, useId } from "react";
-import { TrainShape } from "@/components/trains/train";
+import { accentOf, TrainShape } from "@/components/trains/train";
 
 export function MexicanTrain({
 	className,
@@ -26,11 +26,14 @@ export function MexicanTrain({
 					patternUnits="userSpaceOnUse"
 				>
 					<rect width="64" height="8" fill="var(--color-primary)" />
-					<rect y="8" width="64" height="8" fill="var(--color-background)" />
+					<rect y="8" width="64" height="8" fill="white" />
 					<rect y="16" width="64" height="8" fill="var(--color-error)" />
 				</pattern>
 			</defs>
-			<TrainShape body={`url(#${stripes})`} detail="var(--color-background)" />
+			<TrainShape
+				body={`url(#${stripes})`}
+				accent={accentOf("var(--color-primary)")}
+			/>
 			<path
 				d="M16 20 17 22.6 19.8 22.8 17.6 24.5 18.4 27.2 16 25.7 13.6 27.2 14.4 24.5 12.2 22.8 15 22.6Z"
 				fill="var(--color-error)"
