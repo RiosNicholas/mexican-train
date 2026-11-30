@@ -24,6 +24,7 @@ A virtual, multiplayer version of the Mexican Train dominoes game. It's also my 
 - TanStack Router for routing
 - Zustand for state
 - Zod for validation
+- Biome for linting and formatting
 
 **Backend**
 
@@ -37,4 +38,11 @@ Requires Node.js and npm. The server will need Go 1.27.4 or later.
 ```sh
 npm install
 npm run dev
+```
+
+Before committing:
+
+```sh
+npm run lint    # check
+npm run format  # apply safe fixes
 ```
