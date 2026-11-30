@@ -46,3 +46,5 @@ Before committing:
 npm run lint    # check
 npm run format  # apply safe fixes
 ```
+
+GitHub Actions runs lint and build on pull requests and pushes to `main`, plus Go format, vet and test checks once there is Go code.
