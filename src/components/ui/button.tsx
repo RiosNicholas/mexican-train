@@ -9,7 +9,7 @@ const buttonVariants = cva(
 		variants: {
 			tone,
 			variant: {
-				solid: `${variant.solid} shadow-pop-sm hover:brightness-105 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none`,
+				solid: `${variant.solid} hover:brightness-105 active:scale-[0.97]`,
 				soft: `${variant.soft} hover:bg-[color-mix(in_oklab,var(--tone-soft),var(--tone)_20%)]`,
 				bordered: `${variant.bordered} hover:bg-(--tone-soft)`,
 				ghost: `${variant.ghost} hover:bg-(--tone-soft)`,

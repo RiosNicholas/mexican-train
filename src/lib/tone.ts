@@ -11,8 +11,7 @@ export const tone = {
 } as const;
 
 export const variant = {
-	solid:
-		"border-outline bg-(--tone) text-(--tone-foreground) dark:border-transparent",
+	solid: "border-transparent bg-(--tone) text-(--tone-foreground)",
 	soft: "border-transparent bg-(--tone-soft) text-(--tone-ink)",
 	bordered: "border-(--tone-ink) bg-transparent text-(--tone-ink)",
 	ghost: "border-transparent bg-transparent text-(--tone-ink)",

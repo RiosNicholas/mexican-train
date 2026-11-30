@@ -24,7 +24,6 @@
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
-	--color-outline: var(--outline);
 	--color-destructive: var(--error);
 	--color-destructive-foreground: var(--error-foreground);
 
@@ -61,9 +60,6 @@
 	--color-info-ink: var(--info-ink);
 	--color-info-soft: var(--info-soft);
 
-	--shadow-pop: 4px 4px 0 0 var(--pop);
-	--shadow-pop-sm: 2px 2px 0 0 var(--pop);
-
 	--radius-sm: calc(var(--radius) * 0.6);
 	--radius-md: calc(var(--radius) * 0.8);
 	--radius-lg: var(--radius);
@@ -73,117 +69,130 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Category colors are fills for player trains and other identity marks; identical in both modes.
+/* Player identity colors, matched to riso ink shades; identical in both modes.
  * `static` emits them even when no utility uses them, since trains read them through var(). */
 @theme static {
-	--color-tomato: #ff4d3d;
-	--color-on-tomato: #071f16;
-	--color-tangerine: #ff8a1f;
-	--color-on-tangerine: #071f16;
-	--color-sunflower: #ffc21a;
-	--color-on-sunflower: #071f16;
-	--color-lime: #9ee03a;
-	--color-on-lime: #071f16;
-	--color-jade: #12b886;
-	--color-on-jade: #071f16;
-	--color-lagoon: #19b8e6;
-	--color-on-lagoon: #071f16;
-	--color-cobalt: #2f4bff;
+	--color-tomato: #f5636f;
+	--color-tangerine: #f46a14;
+	--color-sunflower: #ffb511;
+	--color-lime: #9fd33f;
+	--color-jade: #18a455;
+	--color-lagoon: #00a3b2;
+	--color-cobalt: #3255a4;
+	--color-grape: #765ba7;
+	--color-flamingo: #ff48b0;
+	--color-bubblegum: #f3849f;
+	--color-on-tomato: #0a2e1b;
+	--color-on-tangerine: #0a2e1b;
+	--color-on-sunflower: #0a2e1b;
+	--color-on-lime: #0a2e1b;
+	--color-on-jade: #0a2e1b;
+	--color-on-lagoon: #0a2e1b;
 	--color-on-cobalt: #ffffff;
-	--color-grape: #8b3dff;
 	--color-on-grape: #ffffff;
-	--color-flamingo: #ff2e88;
-	--color-on-flamingo: #071f16;
-	--color-bubblegum: #ff8ec2;
-	--color-on-bubblegum: #071f16;
+	--color-on-flamingo: #0a2e1b;
+	--color-on-bubblegum: #0a2e1b;
 }
 
 /*
- * Every pairing is WCAG-checked: foreground on solid, ink on background, and ink on soft are all >= 4.5:1.
- * Bright fills take the night green (#071f16) as their foreground; cobalt-family fills take white.
+ * Three riso inks sampled from the poster (green, orange, pink) plus a red for errors.
+ * Status tones reuse the inks. Every text pairing is >= 4.5:1 (WCAG AA).
  */
 :root {
 	--radius: 0.75rem;
-	--background: #fffaf0;
-	--foreground: #0c3324;
+	--background: #fffdf7;
+	--foreground: #0d3b23;
 	--card: #ffffff;
-	--muted: #f3ecdc;
-	--muted-foreground: #4f6b5d;
-	--border: #e0d6c0;
-	--input: #3d5a4c;
-	--ring: #0b7a43;
-	--outline: #071f16;
-	--pop: #0c3324;
+	--muted: #f1f2ea;
+	--muted-foreground: #4a6656;
+	--border: #dfe3d6;
+	--input: #4a6656;
+	--ring: #0f7a3d;
 
-	--primary: #17ad62;
-	--primary-foreground: #071f16;
-	--primary-ink: #0b7a43;
-	--primary-soft: #d5f3e1;
-	--secondary: #ff6a1a;
-	--secondary-foreground: #071f16;
-	--secondary-ink: #b23f00;
-	--secondary-soft: #ffe3d1;
-	--accent: #ff8ec2;
-	--accent-foreground: #071f16;
-	--accent-ink: #b8216a;
-	--accent-soft: #ffe3ef;
-	--neutral: #0c3324;
-	--neutral-foreground: #fffaf0;
-	--neutral-ink: #3d5a4c;
-	--neutral-soft: #ede6d6;
-	--positive: #12b886;
-	--positive-foreground: #071f16;
-	--positive-ink: #08734f;
-	--positive-soft: #d2f5e8;
-	--warning: #ffc21a;
-	--warning-foreground: #071f16;
-	--warning-ink: #8a5a00;
-	--warning-soft: #fff0c2;
-	--error: #dc1f2b;
+	--primary: #18a455;
+	--primary-foreground: #0a2e1b;
+	--primary-ink: #0f7a3d;
+	--primary-soft: #dcf3e4;
+	--secondary: #f46a14;
+	--secondary-foreground: #0a2e1b;
+	--secondary-ink: #b0450a;
+	--secondary-soft: #fde6d6;
+	--accent: #f3849f;
+	--accent-foreground: #0a2e1b;
+	--accent-ink: #b02a58;
+	--accent-soft: #fde4ea;
+	--neutral: #0d3b23;
+	--neutral-foreground: #fffdf7;
+	--neutral-ink: #0d3b23;
+	--neutral-soft: #ecefe8;
+	--error: #e0302a;
 	--error-foreground: #ffffff;
-	--error-ink: #c4141f;
-	--error-soft: #ffdcdc;
-	--info: #2f4bff;
-	--info-foreground: #ffffff;
-	--info-ink: #2f4bff;
-	--info-soft: #e2e7ff;
+	--error-ink: #c0221d;
+	--error-soft: #fde0dd;
 }
 
 .dark {
-	--background: #071f16;
-	--foreground: #fffaf0;
-	--card: #0e2e21;
-	--muted: #123a2a;
-	--muted-foreground: #9db5a8;
-	--border: #1f4a37;
-	--input: #9db5a8;
-	--ring: #5fdc97;
-	--pop: #fffaf0;
+	--background: #0c1f15;
+	--foreground: #fffdf7;
+	--card: #112a1d;
+	--muted: #163323;
+	--muted-foreground: #9bb3a5;
+	--border: #234531;
+	--input: #9bb3a5;
+	--ring: #4fcf86;
 
-	--primary: #2fc777;
-	--primary-ink: #5fdc97;
-	--primary-soft: #103d2a;
-	--secondary: #ff7a33;
-	--secondary-ink: #ff9a61;
-	--secondary-soft: #3f2212;
-	--accent-ink: #ffa6cf;
-	--accent-soft: #3d1a2b;
-	--neutral: #fffaf0;
-	--neutral-foreground: #0c3324;
-	--neutral-ink: #c9d6cd;
-	--neutral-soft: #173a2c;
-	--positive-ink: #4fd6aa;
-	--positive-soft: #0f3a2f;
-	--warning-ink: #ffd257;
-	--warning-soft: #3a2e0c;
-	--error: #ff5a62;
-	--error-foreground: #071f16;
-	--error-ink: #ff8a8f;
-	--error-soft: #401519;
-	--info: #6b80ff;
-	--info-foreground: #071f16;
-	--info-ink: #9cabff;
-	--info-soft: #1a2257;
+	--primary-ink: #4fcf86;
+	--primary-soft: #123a26;
+	--secondary-ink: #ff9a5c;
+	--secondary-soft: #3a2314;
+	--accent-ink: #f7a3b8;
+	--accent-soft: #3a1d26;
+	--neutral: #fffdf7;
+	--neutral-foreground: #0d3b23;
+	--neutral-ink: #dfe9e2;
+	--neutral-soft: #1a3326;
+	--error: #ff6b61;
+	--error-foreground: #0a2e1b;
+	--error-ink: #ff7b72;
+	--error-soft: #3d1815;
+}
+
+:root,
+.dark {
+	--positive: var(--primary);
+	--positive-foreground: var(--primary-foreground);
+	--positive-ink: var(--primary-ink);
+	--positive-soft: var(--primary-soft);
+	--warning: var(--secondary);
+	--warning-foreground: var(--secondary-foreground);
+	--warning-ink: var(--secondary-ink);
+	--warning-soft: var(--secondary-soft);
+	--info: var(--neutral);
+	--info-foreground: var(--neutral-foreground);
+	--info-ink: var(--neutral-ink);
+	--info-soft: var(--neutral-soft);
+}
+
+/* The poster's pink-to-orange fade, as on "UNITED". */
+@utility text-riso {
+	background-image: linear-gradient(
+		to bottom,
+		var(--accent) 15%,
+		var(--secondary) 85%
+	);
+	background-clip: text;
+	color: transparent;
+}
+@utility bg-riso {
+	background-image: linear-gradient(to bottom, var(--accent), var(--secondary));
+}
+
+/* Overlapping inks darken where they cross, like overprinted riso layers. */
+@utility overprint {
+	mix-blend-mode: multiply;
+	&:where(.dark *) {
+		mix-blend-mode: screen;
+	}
 }
 
 /* `tone-*` sets --tone/--tone-foreground/--tone-ink/--tone-soft so one variant class set serves every tone. */
@@ -246,6 +255,21 @@
 	/* Chunkier strokes to match the heavy type. */
 	.lucide {
 		stroke-width: 2.5;
+	}
+	/* Riso grain over everything; purely decorative, so it ignores pointer events. */
+	body::after {
+		content: "";
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: 100;
+		opacity: 0.12;
+		mix-blend-mode: multiply;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+	}
+	.dark body::after {
+		opacity: 0.08;
+		mix-blend-mode: screen;
 	}
 	button:not(:disabled),
 	[role="button"]:not(:disabled) {

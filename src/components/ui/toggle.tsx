@@ -6,7 +6,7 @@ import { cn } from "cn";
 import { tone, variant } from "@/lib/tone";
 
 const toggleVariants = cva(
-	`group/toggle inline-flex items-center justify-center gap-1 rounded-full border-2 font-heading text-sm tracking-wide whitespace-nowrap uppercase transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 not-data-pressed:hover:bg-(--tone-soft) data-pressed:border-outline data-pressed:bg-(--tone) data-pressed:text-(--tone-foreground) dark:data-pressed:border-transparent [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 ${variant.bordered}`,
+	`group/toggle inline-flex items-center justify-center gap-1 rounded-full border-2 font-heading text-sm tracking-wide whitespace-nowrap uppercase transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 not-data-pressed:hover:bg-(--tone-soft) data-pressed:border-transparent data-pressed:bg-(--tone) data-pressed:text-(--tone-foreground) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 ${variant.bordered}`,
 	{
 		variants: {
 			tone,

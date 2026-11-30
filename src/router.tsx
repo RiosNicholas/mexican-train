@@ -3,7 +3,6 @@ import {
 	createRoute,
 	createRouter,
 } from "@tanstack/react-router";
-import { Design } from "./routes/design.tsx";
 import { Home } from "./routes/home.tsx";
 import { Root } from "./routes/root.tsx";
 
@@ -15,13 +14,7 @@ const homeRoute = createRoute({
 	component: Home,
 });
 
-const designRoute = createRoute({
-	getParentRoute: () => rootRoute,
-	path: "/design",
-	component: Design,
-});
-
-const routeTree = rootRoute.addChildren([homeRoute, designRoute]);
+const routeTree = rootRoute.addChildren([homeRoute]);
 
 export const router = createRouter({ routeTree });
 
