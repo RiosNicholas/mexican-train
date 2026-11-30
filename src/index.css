@@ -1,113 +1,249 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/bungee";
+@import "@fontsource/righteous";
+@import "@fontsource-variable/figtree";
 
+@custom-variant dark (&:is(.dark *));
+
+/* Licensed faces (Moore, Herbus, Elza) lead each stack; free look-alikes render until their files are added. */
+@theme inline {
+	--font-display: "Moore", "Bungee", sans-serif;
+	--font-heading: "Herbus", "Righteous", sans-serif;
+	--font-sans: "Elza", "Figtree Variable", sans-serif;
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--foreground);
+	--color-popover: var(--card);
+	--color-popover-foreground: var(--foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-outline: var(--outline);
+	--color-destructive: var(--error);
+	--color-destructive-foreground: var(--error-foreground);
+
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary-ink: var(--primary-ink);
+	--color-primary-soft: var(--primary-soft);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary-ink: var(--secondary-ink);
+	--color-secondary-soft: var(--secondary-soft);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent-ink: var(--accent-ink);
+	--color-accent-soft: var(--accent-soft);
+	--color-neutral: var(--neutral);
+	--color-neutral-foreground: var(--neutral-foreground);
+	--color-neutral-ink: var(--neutral-ink);
+	--color-neutral-soft: var(--neutral-soft);
+	--color-positive: var(--positive);
+	--color-positive-foreground: var(--positive-foreground);
+	--color-positive-ink: var(--positive-ink);
+	--color-positive-soft: var(--positive-soft);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-warning-ink: var(--warning-ink);
+	--color-warning-soft: var(--warning-soft);
+	--color-error: var(--error);
+	--color-error-foreground: var(--error-foreground);
+	--color-error-ink: var(--error-ink);
+	--color-error-soft: var(--error-soft);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-info-ink: var(--info-ink);
+	--color-info-soft: var(--info-soft);
+
+	--shadow-pop: 4px 4px 0 0 var(--pop);
+	--shadow-pop-sm: 2px 2px 0 0 var(--pop);
+
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Category colors are fills for player trains and other identity marks; identical in both modes. */
+@theme {
+	--color-tomato: #ff4d3d;
+	--color-on-tomato: #071f16;
+	--color-tangerine: #ff8a1f;
+	--color-on-tangerine: #071f16;
+	--color-sunflower: #ffc21a;
+	--color-on-sunflower: #071f16;
+	--color-lime: #9ee03a;
+	--color-on-lime: #071f16;
+	--color-jade: #12b886;
+	--color-on-jade: #071f16;
+	--color-lagoon: #19b8e6;
+	--color-on-lagoon: #071f16;
+	--color-cobalt: #2f4bff;
+	--color-on-cobalt: #ffffff;
+	--color-grape: #8b3dff;
+	--color-on-grape: #ffffff;
+	--color-flamingo: #ff2e88;
+	--color-on-flamingo: #071f16;
+	--color-bubblegum: #ff8ec2;
+	--color-on-bubblegum: #071f16;
+}
+
+/*
+ * Every pairing is WCAG-checked: foreground on solid, ink on background, and ink on soft are all >= 4.5:1.
+ * Bright fills take the night green (#071f16) as their foreground; cobalt-family fills take white.
+ */
 :root {
-	--text: #6b6375;
-	--text-h: #08060d;
-	--bg: #fff;
-	--border: #e5e4e7;
-	--code-bg: #f4f3ec;
-	--accent: #aa3bff;
-	--accent-bg: rgba(170, 59, 255, 0.1);
-	--accent-border: rgba(170, 59, 255, 0.5);
-	--social-bg: rgba(244, 243, 236, 0.5);
-	--shadow:
-		rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+	--radius: 0.75rem;
+	--background: #fffaf0;
+	--foreground: #0c3324;
+	--card: #ffffff;
+	--muted: #f3ecdc;
+	--muted-foreground: #4f6b5d;
+	--border: #e0d6c0;
+	--input: #3d5a4c;
+	--ring: #0b7a43;
+	--outline: #071f16;
+	--pop: #0c3324;
 
-	--sans: system-ui, "Segoe UI", Roboto, sans-serif;
-	--heading: system-ui, "Segoe UI", Roboto, sans-serif;
-	--mono: ui-monospace, Consolas, monospace;
+	--primary: #17ad62;
+	--primary-foreground: #071f16;
+	--primary-ink: #0b7a43;
+	--primary-soft: #d5f3e1;
+	--secondary: #ff6a1a;
+	--secondary-foreground: #071f16;
+	--secondary-ink: #b23f00;
+	--secondary-soft: #ffe3d1;
+	--accent: #ff8ec2;
+	--accent-foreground: #071f16;
+	--accent-ink: #b8216a;
+	--accent-soft: #ffe3ef;
+	--neutral: #0c3324;
+	--neutral-foreground: #fffaf0;
+	--neutral-ink: #3d5a4c;
+	--neutral-soft: #ede6d6;
+	--positive: #12b886;
+	--positive-foreground: #071f16;
+	--positive-ink: #08734f;
+	--positive-soft: #d2f5e8;
+	--warning: #ffc21a;
+	--warning-foreground: #071f16;
+	--warning-ink: #8a5a00;
+	--warning-soft: #fff0c2;
+	--error: #dc1f2b;
+	--error-foreground: #ffffff;
+	--error-ink: #c4141f;
+	--error-soft: #ffdcdc;
+	--info: #2f4bff;
+	--info-foreground: #ffffff;
+	--info-ink: #2f4bff;
+	--info-soft: #e2e7ff;
+}
 
-	font: 18px / 145% var(--sans);
-	letter-spacing: 0.18px;
-	color-scheme: light dark;
-	color: var(--text);
-	background: var(--bg);
-	font-synthesis: none;
-	text-rendering: optimizeLegibility;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
+.dark {
+	--background: #071f16;
+	--foreground: #fffaf0;
+	--card: #0e2e21;
+	--muted: #123a2a;
+	--muted-foreground: #9db5a8;
+	--border: #1f4a37;
+	--input: #9db5a8;
+	--ring: #5fdc97;
+	--pop: #fffaf0;
 
-	@media (max-width: 1024px) {
-		font-size: 16px;
+	--primary: #2fc777;
+	--primary-ink: #5fdc97;
+	--primary-soft: #103d2a;
+	--secondary: #ff7a33;
+	--secondary-ink: #ff9a61;
+	--secondary-soft: #3f2212;
+	--accent-ink: #ffa6cf;
+	--accent-soft: #3d1a2b;
+	--neutral: #fffaf0;
+	--neutral-foreground: #0c3324;
+	--neutral-ink: #c9d6cd;
+	--neutral-soft: #173a2c;
+	--positive-ink: #4fd6aa;
+	--positive-soft: #0f3a2f;
+	--warning-ink: #ffd257;
+	--warning-soft: #3a2e0c;
+	--error: #ff5a62;
+	--error-foreground: #071f16;
+	--error-ink: #ff8a8f;
+	--error-soft: #401519;
+	--info: #6b80ff;
+	--info-foreground: #071f16;
+	--info-ink: #9cabff;
+	--info-soft: #1a2257;
+}
+
+/* `tone-*` sets --tone/--tone-foreground/--tone-ink/--tone-soft so one variant class set serves every tone. */
+@utility tone-primary {
+	--tone: var(--primary);
+	--tone-foreground: var(--primary-foreground);
+	--tone-ink: var(--primary-ink);
+	--tone-soft: var(--primary-soft);
+}
+@utility tone-secondary {
+	--tone: var(--secondary);
+	--tone-foreground: var(--secondary-foreground);
+	--tone-ink: var(--secondary-ink);
+	--tone-soft: var(--secondary-soft);
+}
+@utility tone-accent {
+	--tone: var(--accent);
+	--tone-foreground: var(--accent-foreground);
+	--tone-ink: var(--accent-ink);
+	--tone-soft: var(--accent-soft);
+}
+@utility tone-neutral {
+	--tone: var(--neutral);
+	--tone-foreground: var(--neutral-foreground);
+	--tone-ink: var(--neutral-ink);
+	--tone-soft: var(--neutral-soft);
+}
+@utility tone-positive {
+	--tone: var(--positive);
+	--tone-foreground: var(--positive-foreground);
+	--tone-ink: var(--positive-ink);
+	--tone-soft: var(--positive-soft);
+}
+@utility tone-warning {
+	--tone: var(--warning);
+	--tone-foreground: var(--warning-foreground);
+	--tone-ink: var(--warning-ink);
+	--tone-soft: var(--warning-soft);
+}
+@utility tone-error {
+	--tone: var(--error);
+	--tone-foreground: var(--error-foreground);
+	--tone-ink: var(--error-ink);
+	--tone-soft: var(--error-soft);
+}
+@utility tone-info {
+	--tone: var(--info);
+	--tone-foreground: var(--info-foreground);
+	--tone-ink: var(--info-ink);
+	--tone-soft: var(--info-soft);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
 	}
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--text: #9ca3af;
-		--text-h: #f3f4f6;
-		--bg: #16171d;
-		--border: #2e303a;
-		--code-bg: #1f2028;
-		--accent: #c084fc;
-		--accent-bg: rgba(192, 132, 252, 0.15);
-		--accent-border: rgba(192, 132, 252, 0.5);
-		--social-bg: rgba(47, 48, 58, 0.5);
-		--shadow:
-			rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+	body {
+		@apply bg-background text-foreground font-sans antialiased;
 	}
-
-	#social .button-icon {
-		filter: invert(1) brightness(2);
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
 	}
-}
-
-#root {
-	width: 1126px;
-	max-width: 100%;
-	margin: 0 auto;
-	text-align: center;
-	border-inline: 1px solid var(--border);
-	min-height: 100svh;
-	display: flex;
-	flex-direction: column;
-	box-sizing: border-box;
-}
-
-body {
-	margin: 0;
-}
-
-h1,
-h2 {
-	font-family: var(--heading);
-	font-weight: 500;
-	color: var(--text-h);
-}
-
-h1 {
-	font-size: 56px;
-	letter-spacing: -1.68px;
-	margin: 32px 0;
-	@media (max-width: 1024px) {
-		font-size: 36px;
-		margin: 20px 0;
-	}
-}
-h2 {
-	font-size: 24px;
-	line-height: 118%;
-	letter-spacing: -0.24px;
-	margin: 0 0 8px;
-	@media (max-width: 1024px) {
-		font-size: 20px;
-	}
-}
-p {
-	margin: 0;
-}
-
-code,
-.counter {
-	font-family: var(--mono);
-	display: inline-flex;
-	border-radius: 4px;
-	color: var(--text-h);
-}
-
-code {
-	font-size: 15px;
-	line-height: 135%;
-	padding: 4px 8px;
-	background: var(--code-bg);
 }
