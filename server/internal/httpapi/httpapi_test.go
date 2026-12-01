@@ -7,8 +7,10 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/coder/websocket"
+	"github.com/coder/websocket/wsjson"
 
 	"mexican-train/server/internal/game"
 	"mexican-train/server/internal/httpapi"
@@ -122,4 +124,49 @@ func TestWebSocketAcceptsAllowlistedOrigin(t *testing.T) {
 		t.Fatal(err)
 	}
 	c.Close(websocket.StatusNormalClosure, "")
+}
+
+func TestPlayersSeeEachOther(t *testing.T) {
+	srv := newServer(t)
+	code := createGame(t, srv)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	read := func(c *websocket.Conn) []string {
+		t.Helper()
+		var msg struct {
+			Type    string
+			Players []string
+		}
+		if err := wsjson.Read(ctx, c, &msg); err != nil {
+			t.Fatal(err)
+		}
+		if msg.Type != "players" {
+			t.Fatalf("type = %q, want players", msg.Type)
+		}
+		return msg.Players
+	}
+
+	a, _, err := dialWithOrigin(srv, code, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.CloseNow()
+	if got := read(a); len(got) != 1 {
+		t.Fatalf("a sees %v, want only itself", got)
+	}
+
+	b, _, err := dialWithOrigin(srv, code, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := read(a); len(got) != 2 {
+		t.Fatalf("a sees %v after b joined, want 2 players", got)
+	}
+	read(b)
+
+	b.Close(websocket.StatusNormalClosure, "")
+	if got := read(a); len(got) != 1 {
+		t.Fatalf("a sees %v after b left, want 1 player", got)
+	}
 }
