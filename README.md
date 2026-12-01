@@ -2,11 +2,11 @@
 
 A virtual, multiplayer version of the Mexican Train dominoes game. It's also my project for learning Go.
 
-**Status:** early setup. The frontend has a design system (see [DESIGN.md](DESIGN.md)) and the Go server has no code yet.
+**Status:** early setup. The frontend has a design system (see [DESIGN.md](DESIGN.md)) and the Go server has a skeleton: games, players joining over WebSocket, and a live player list.
 
 ## Ideas
 
-- Join a game with a setup code
+- Join a game with a game code
 - Players stay in sync in real time
 - Trains rendered as generated SVGs
 - Support any number of players (open question: how many dominoes for each count?)
@@ -39,6 +39,8 @@ Requires Node.js and npm. The server will need Go 1.27.4 or later.
 npm install
 npm run dev
 ```
+
+Run the server from `server/` with `go run ./cmd/server`. It listens on `PORT` (default 8080) and accepts WebSocket connections from `ALLOWED_ORIGINS` (comma-separated hosts, default `localhost:5173`).
 
 Before committing:
 

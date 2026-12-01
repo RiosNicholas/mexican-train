@@ -7,8 +7,10 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/coder/websocket"
+	"github.com/coder/websocket/wsjson"
 
 	"mexican-train/server/internal/game"
 	"mexican-train/server/internal/httpapi"
@@ -74,52 +76,73 @@ func TestCreateGameReturnsCode(t *testing.T) {
 	}
 }
 
-func TestWebSocketUnknownGameIs404(t *testing.T) {
+func TestWebSocketDial(t *testing.T) {
 	srv := newServer(t)
-	_, resp, err := dialWithOrigin(srv, "NOPE1", "")
-	if err == nil {
-		t.Fatal("dial succeeded, want error")
+	code := createGame(t, srv)
+	tests := []struct {
+		name, code, origin string
+		wantStatus         int
+	}{
+		{"unknown game", "NOPE1", "", http.StatusNotFound},
+		{"no origin", code, "", http.StatusSwitchingProtocols},
+		{"same host", code, srv.URL, http.StatusSwitchingProtocols},
+		{"allowlisted origin", code, "http://allowed.example", http.StatusSwitchingProtocols},
+		{"disallowed origin", code, "http://evil.example", http.StatusForbidden},
 	}
-	if resp == nil || resp.StatusCode != http.StatusNotFound {
-		t.Fatalf("response = %v, want 404", resp)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			c, resp, err := dialWithOrigin(srv, tt.code, tt.origin)
+			if err == nil {
+				defer c.Close(websocket.StatusNormalClosure, "")
+			}
+			if resp == nil || resp.StatusCode != tt.wantStatus {
+				t.Fatalf("response = %v, err = %v, want status %d", resp, err, tt.wantStatus)
+			}
+		})
 	}
 }
 
-func TestWebSocketAcceptsNoOrigin(t *testing.T) {
+func TestPlayersSeeEachOther(t *testing.T) {
 	srv := newServer(t)
-	c, _, err := dialWithOrigin(srv, createGame(t, srv), "")
+	code := createGame(t, srv)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	read := func(c *websocket.Conn) []string {
+		t.Helper()
+		var msg struct {
+			Type    string
+			Players []string
+		}
+		if err := wsjson.Read(ctx, c, &msg); err != nil {
+			t.Fatal(err)
+		}
+		if msg.Type != "players" {
+			t.Fatalf("type = %q, want players", msg.Type)
+		}
+		return msg.Players
+	}
+
+	a, _, err := dialWithOrigin(srv, code, "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	c.Close(websocket.StatusNormalClosure, "")
-}
+	defer a.CloseNow()
+	if got := read(a); len(got) != 1 {
+		t.Fatalf("a sees %v, want only itself", got)
+	}
 
-func TestWebSocketAcceptsSameHostOrigin(t *testing.T) {
-	srv := newServer(t)
-	origin := "http://" + strings.TrimPrefix(srv.URL, "http://")
-	c, _, err := dialWithOrigin(srv, createGame(t, srv), origin)
+	b, _, err := dialWithOrigin(srv, code, "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	c.Close(websocket.StatusNormalClosure, "")
-}
+	if got := read(a); len(got) != 2 {
+		t.Fatalf("a sees %v after b joined, want 2 players", got)
+	}
+	read(b)
 
-func TestWebSocketRejectsDisallowedOrigin(t *testing.T) {
-	srv := newServer(t)
-	_, resp, err := dialWithOrigin(srv, createGame(t, srv), "http://evil.example")
-	if err == nil {
-		t.Fatal("dial succeeded, want error")
+	b.Close(websocket.StatusNormalClosure, "")
+	if got := read(a); len(got) != 1 {
+		t.Fatalf("a sees %v after b left, want 1 player", got)
 	}
-	if resp == nil || resp.StatusCode != http.StatusForbidden {
-		t.Fatalf("response = %v, want 403", resp)
-	}
-}
-
-func TestWebSocketAcceptsAllowlistedOrigin(t *testing.T) {
-	srv := newServer(t)
-	c, _, err := dialWithOrigin(srv, createGame(t, srv), "http://allowed.example")
-	if err != nil {
-		t.Fatal(err)
-	}
-	c.Close(websocket.StatusNormalClosure, "")
 }

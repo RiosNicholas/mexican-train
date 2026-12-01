@@ -30,7 +30,7 @@ func main() {
 
 	srv := &http.Server{
 		Addr:    ":" + port,
-		Handler: httpapi.New(game.NewRegistry(), strings.Split(origins, ",")),
+		Handler: httpapi.New(game.NewRegistry(), strings.Split(strings.ReplaceAll(origins, " ", ""), ",")),
 	}
 	go func() {
 		slog.Info("listening", "addr", srv.Addr)

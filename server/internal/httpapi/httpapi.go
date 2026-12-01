@@ -20,6 +20,7 @@ func New(reg *game.Registry, originPatterns []string) http.Handler {
 		w.Write([]byte("ok"))
 	})
 
+	// Provisional until the lobby flow is designed.
 	mux.HandleFunc("POST /games", func(w http.ResponseWriter, r *http.Request) {
 		g := reg.Create()
 		w.Header().Set("Content-Type", "application/json")
@@ -42,6 +43,7 @@ func New(reg *game.Registry, originPatterns []string) http.Handler {
 		ctx, cancel := context.WithCancel(r.Context())
 		defer cancel()
 
+		// A random id per connection is provisional until the lobby flow settles reconnects.
 		p := &game.Player{ID: rand.Text(), Send: make(chan []byte, 16)}
 		if !g.Send(game.Join{Player: p}) {
 			c.Close(websocket.StatusGoingAway, "game ended")
