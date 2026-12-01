@@ -102,3 +102,19 @@ func TestGameEndsAfterIdleTimeout(t *testing.T) {
 		t.Fatal("Send reported success after game ended")
 	}
 }
+
+func TestGameEndsAfterLastPlayerDroppedAsSlow(t *testing.T) {
+	old := idleTimeout
+	idleTimeout = 50 * time.Millisecond
+	t.Cleanup(func() { idleTimeout = old })
+
+	g := NewRegistry().Create()
+	slow := newPlayer("slow", 1)
+	slow.Send <- []byte("stuck")
+	g.Send(Join{slow})
+	select {
+	case <-g.done:
+	case <-time.After(time.Second):
+		t.Fatal("game did not end after its only player was dropped")
+	}
+}
